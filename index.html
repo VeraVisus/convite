@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Convite • VeraVisus</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg:#06070B;
+    --card:rgba(18,22,34,.72);
+    --cardBorder:rgba(255,255,255,.08);
+
+    --primary:#6AA9FF;
+    --secondary:#8E7CFF;
+    --gold:#FFD66B;
+
+    --text:#F4F7FF;
+    --muted:#B5BED3;
+
+    --shadow:
+        0 30px 80px rgba(0,0,0,.45);
+
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:Inter,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+
+}
+
+/*=============================
+BACKGROUND
+=============================*/
+
+.background{
+
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-2;
+
+}
+
+.background::before{
+
+    content:"";
+    position:absolute;
+    width:800px;
+    height:800px;
+
+    left:-250px;
+    top:-250px;
+
+    background:
+
+    radial-gradient(circle,
+    rgba(80,130,255,.30),
+    transparent 70%);
+
+    filter:blur(80px);
+
+}
+
+.background::after{
+
+    content:"";
+    position:absolute;
+
+    width:900px;
+    height:900px;
+
+    right:-300px;
+    bottom:-300px;
+
+    background:
+
+    radial-gradient(circle,
+    rgba(125,90,255,.25),
+    transparent 70%);
+
+    filter:blur(120px);
+
+}
+
+.grid{
+
+    position:absolute;
+    inset:0;
+
+    background-image:
+
+    linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+
+    background-size:55px 55px;
+
+    mask-image:linear-gradient(to bottom,transparent,black 15%,black 85%,transparent);
+
+}
+
+/*=============================
+PARTÍCULAS
+=============================*/
+
+.particles{
+
+    position:absolute;
+    inset:0;
+
+}
+
+.particles span{
+
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    border-radius:50%;
+
+    background:white;
+
+    opacity:.25;
+
+    animation:float linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+opacity:.15;
+
+}
+
+50%{
+
+opacity:.8;
+
+}
+
+100%{
+
+transform:translateY(-120vh);
+opacity:0;
+
+}
+
+}
+
+/*=============================
+CONTAINER
+=============================*/
+
+.container{
+
+    width:min(980px,92%);
+    margin:auto;
+
+    padding:80px 0;
+
+}
+
+/*=============================
+CARD
+=============================*/
+
+.card{
+
+    position:relative;
+
+    background:var(--card);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid var(--cardBorder);
+
+    border-radius:34px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+
+}
+
+.card::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:4px;
+
+background:
+
+linear-gradient(
+90deg,
+var(--primary),
+var(--secondary),
+var(--gold),
+var(--secondary),
+var(--primary)
+);
+
+background-size:300%;
+
+animation:borderFlow 8s linear infinite;
+
+}
+
+@keyframes borderFlow{
+
+from{
+
+background-position:0%;
+
+}
+
+to{
+
+background-position:300%;
+
+}
+
+}
+
+.content{
+
+padding:70px;
+
+}
+
+@media(max-width:768px){
+
+.content{
+
+padding:35px 24px;
+
+}
+
+}
+
+/*=============================
+HEADER
+=============================*/
+
+.company{
+
+display:flex;
+align-items:center;
+gap:18px;
+
+margin-bottom:45px;
+
+}
+
+.logo{
+
+width:68px;
+height:68px;
+
+border-radius:20px;
+
+background:
+
+linear-gradient(135deg,
+#5CA6FF,
+#8573FF);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:30px;
+font-weight:800;
+
+box-shadow:
+
+0 0 35px rgba(100,150,255,.45);
+
+}
+
+.company small{
+
+display:block;
+
+color:var(--primary);
+
+letter-spacing:3px;
+
+text-transform:uppercase;
+
+margin-bottom:6px;
+
+font-weight:700;
+
+}
+
+.company h1{
+
+font-size:34px;
+
+font-weight:800;
+
+}
+
+.company p{
+
+margin-top:8px;
+
+color:var(--muted);
+
+line-height:1.7;
+
+}
+
+/*=============================
+BADGES
+=============================*/
+
+.badges{
+
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+
+margin:40px 0;
+
+}
+
+.badge{
+
+padding:10px 18px;
+
+border-radius:999px;
+
+background:
+
+rgba(255,255,255,.05);
+
+border:
+
+1px solid rgba(255,255,255,.08);
+
+color:#DCE7FF;
+
+font-size:.92rem;
+
+font-weight:600;
+
+backdrop-filter:blur(12px);
+
+}
+
+.badge strong{
+
+color:var(--gold);
+
+}
+
+  /*=============================
+TÍTULOS
+=============================*/
+
+.hero{
+
+margin-top:10px;
+margin-bottom:55px;
+
+animation:fadeUp .9s ease;
+
+}
+
+.hero h2{
+
+font-size:clamp(2.3rem,5vw,3.8rem);
+
+line-height:1.1;
+
+font-weight:800;
+
+margin-bottom:22px;
+
+}
+
+.hero h2 span{
+
+background:
+
+linear-gradient(
+90deg,
+var(--primary),
+#9A88FF,
+var(--gold)
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+.hero p{
+
+font-size:1.08rem;
+
+line-height:1.9;
+
+color:var(--muted);
+
+max-width:760px;
+
+}
+
+/*=============================
+SEÇÕES
+=============================*/
+
+.section{
+
+margin-top:70px;
+
+animation:fadeUp .9s ease;
+
+}
+
+.section-title{
+
+display:flex;
+align-items:center;
+gap:14px;
+
+margin-bottom:22px;
+
+}
+
+.icon{
+
+width:54px;
+height:54px;
+
+border-radius:16px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:26px;
+
+background:
+
+linear-gradient(
+135deg,
+rgba(106,169,255,.25),
+rgba(142,124,255,.20)
+);
+
+border:
+
+1px solid rgba(255,255,255,.08);
+
+}
+
+.section-title h3{
+
+font-size:1.7rem;
+
+font-weight:800;
+
+}
+
+.section p{
+
+margin-top:18px;
+
+line-height:2;
+
+font-size:1.05rem;
+
+color:#D7DFF1;
+
+}
+
+/*=============================
+DESTAQUES
+=============================*/
+
+.highlight{
+
+color:var(--gold);
+font-weight:700;
+
+}
+
+.primary{
+
+color:var(--primary);
+font-weight:700;
+
+}
+
+.secondary{
+
+color:#A38EFF;
+font-weight:700;
+
+}
+
+/*=============================
+CARDS
+=============================*/
+
+.gridCards{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(260px,1fr));
+
+gap:22px;
+
+margin-top:35px;
+
+}
+
+.infoCard{
+
+background:
+
+rgba(255,255,255,.03);
+
+border:
+
+1px solid rgba(255,255,255,.08);
+
+border-radius:24px;
+
+padding:28px;
+
+transition:.35s;
+
+}
+
+.infoCard:hover{
+
+transform:translateY(-8px);
+
+border-color:
+
+rgba(106,169,255,.35);
+
+box-shadow:
+
+0 15px 40px rgba(0,0,0,.35);
+
+}
+
+.infoCard h4{
+
+font-size:1.1rem;
+
+margin-bottom:14px;
+
+}
+
+.infoCard p{
+
+margin:0;
+
+font-size:.98rem;
+
+line-height:1.8;
+
+color:var(--muted);
+
+}
+
+/*=============================
+AVISO
+=============================*/
+
+.warning{
+
+margin-top:55px;
+
+padding:35px;
+
+border-radius:26px;
+
+background:
+
+linear-gradient(
+135deg,
+rgba(255,214,107,.08),
+rgba(255,214,107,.03)
+);
+
+border:
+
+1px solid rgba(255,214,107,.25);
+
+}
+
+.warning h3{
+
+margin-bottom:16px;
+
+font-size:1.5rem;
+
+color:var(--gold);
+
+}
+
+.warning p{
+
+line-height:2;
+
+color:#FFF4CF;
+
+}
+
+/*=============================
+FINAL
+=============================*/
+
+.final{
+
+margin-top:70px;
+
+text-align:center;
+
+}
+
+.final h2{
+
+font-size:2.4rem;
+
+margin-bottom:20px;
+
+}
+
+.final p{
+
+max-width:720px;
+
+margin:auto;
+
+line-height:2;
+
+color:var(--muted);
+
+font-size:1.05rem;
+
+}
+
+/*=============================
+BOTÕES
+=============================*/
+
+.buttons{
+
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+
+margin-top:45px;
+
+}
+
+.btn{
+
+padding:17px 34px;
+
+border:none;
+
+cursor:pointer;
+
+border-radius:18px;
+
+font-size:1rem;
+
+font-weight:700;
+
+transition:.35s;
+
+text-decoration:none;
+
+}
+
+.primaryBtn{
+
+background:
+
+linear-gradient(
+135deg,
+var(--primary),
+var(--secondary)
+);
+
+color:white;
+
+box-shadow:
+
+0 10px 35px rgba(93,140,255,.35);
+
+}
+
+.primaryBtn:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+
+0 20px 45px rgba(93,140,255,.45);
+
+}
+
+.secondaryBtn{
+
+background:
+
+rgba(255,255,255,.04);
+
+border:
+
+1px solid rgba(255,255,255,.08);
+
+color:white;
+
+}
+
+.secondaryBtn:hover{
+
+background:
+
+rgba(255,255,255,.08);
+
+}
+
+/*=============================
+FOOTER
+=============================*/
+
+footer{
+
+margin-top:80px;
+
+padding-top:35px;
+
+border-top:
+
+1px solid rgba(255,255,255,.08);
+
+text-align:center;
+
+color:#8F98AF;
+
+line-height:2;
+
+font-size:.95rem;
+
+}
+
+/*=============================
+ANIMAÇÃO
+=============================*/
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+transform:translateY(35px);
+
+}
+
+to{
+
+opacity:1;
+transform:none;
+
+}
+
+}
+
+.fade{
+
+animation:fadeUp .9s ease;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background">
+
+<div class="grid"></div>
+
+<div class="particles" id="particles"></div>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<div class="content">
+
+<div class="company">
+
+<div class="logo">E</div>
+
+<div>
+
+<small>EVORIAN • ETHOS</small>
+
+<h1>Convite Oficial</h1>
+
+<p>
+Uma iniciativa criada para pessoas que enxergam
+o mundo através da arte, criatividade e fotografia.
+</p>
+
+</div>
+
+</div>
+
+<div class="badges">
+
+<div class="badge">
+Projeto <strong>VeraVisus</strong>
+</div>
+
+<div class="badge">
+Divisão <strong>Ethos</strong>
+</div>
+
+<div class="badge">
+Empresa <strong>EVORIAN</strong>
+</div>
+
+</div>
+
+<div class="hero">
+
+<h2>
+
+Olá,
+<span>Emanuelli!</span> 📸
+
+</h2>
+
+<p>
+
+Gostaria de fazer um convite muito especial.
+Antes de tudo, quero que você conheça
+o VeraVisus e entenda exatamente
+o propósito deste projeto.
+
+</p>
+
+</div>
+
+  <!-- ==========================================
+SOBRE O PROJETO
+=========================================== -->
+
+<section class="section fade">
+
+    <div class="section-title">
+        <div class="icon">🌎</div>
+        <h3>O que é o VeraVisus?</h3>
+    </div>
+
+    <p>
+        O <span class="highlight">VeraVisus</span> é um projeto da
+        <span class="primary">EVORIAN</span>, uma empresa voltada para
+        inovação, tecnologia, criatividade e desenvolvimento de novos
+        projetos.
+    </p>
+
+    <p>
+        Dentro da EVORIAN existem diversas divisões, cada uma responsável
+        por uma área específica. O VeraVisus pertence à
+        <span class="secondary">Ethos</span>, divisão dedicada à cultura,
+        fotografia, arte, criatividade e iniciativas que inspiram pessoas.
+    </p>
+
+    <p>
+        O nome <strong>VeraVisus</strong> representa a ideia de
+        <span class="highlight">"ver além do óbvio"</span>.
+        Mais do que produzir belas fotografias, queremos registrar
+        histórias, emoções, detalhes e momentos que normalmente passam
+        despercebidos.
+    </p>
+
+</section>
+
+<!-- ==========================================
+NOSSO PROPÓSITO
+=========================================== -->
+
+<section class="section fade">
+
+    <div class="section-title">
+        <div class="icon">✨</div>
+        <h3>Nosso propósito</h3>
+    </div>
+
+    <p>
+        Acreditamos que uma fotografia pode transmitir sentimentos,
+        eternizar memórias e mudar a forma como alguém enxerga o mundo.
+    </p>
+
+    <p>
+        O VeraVisus nasce justamente com essa missão:
+        incentivar pessoas a observar aquilo que muitos deixam passar,
+        mostrando que existe beleza até nos pequenos detalhes.
+    </p>
+
+    <p>
+        Estamos apenas no início desta jornada.
+        Ao longo do tempo queremos desenvolver desafios fotográficos,
+        projetos culturais, exposições, publicações,
+        redes sociais, eventos e diversas iniciativas ligadas à fotografia.
+    </p>
+
+</section>
+
+<!-- ==========================================
+EQUIPE
+=========================================== -->
+
+<section class="section fade">
+
+    <div class="section-title">
+        <div class="icon">👥</div>
+        <h3>Quem faz parte?</h3>
+    </div>
+
+    <div class="gridCards">
+
+        <div class="infoCard">
+
+            <h4>🚀 Criador</h4>
+
+            <p>
+
+                <strong>Williandro</strong><br><br>
+
+                Idealizador do VeraVisus e responsável por transformar
+                esta ideia em um projeto capaz de inspirar pessoas através
+                da fotografia.
+
+            </p>
+
+        </div>
+
+        <div class="infoCard">
+
+            <h4>📋 Organização</h4>
+
+            <p>
+
+                <strong>Lucas</strong><br><br>
+
+                Responsável por acompanhar, organizar e auxiliar no
+                desenvolvimento do projeto, garantindo que tudo aconteça
+                de forma organizada.
+
+            </p>
+
+        </div>
+
+        <div class="infoCard">
+
+            <h4>📸 Você</h4>
+
+            <p>
+
+                Gostaríamos que você fosse a
+                <strong>Fotógrafa Oficial do VeraVisus</strong>,
+                ajudando a registrar momentos, criar histórias e crescer
+                junto com o projeto desde os seus primeiros passos.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+CONVITE
+=========================================== -->
+
+<section class="section fade">
+
+    <div class="section-title">
+        <div class="icon">💙</div>
+        <h3>Nosso convite</h3>
+    </div>
+
+    <p>
+
+        Não estamos procurando uma fotógrafa profissional.
+
+    </p>
+
+    <p>
+
+        Estamos procurando alguém que tenha curiosidade,
+        criatividade, dedicação e vontade de aprender.
+
+    </p>
+
+    <p>
+
+        A experiência vem com o tempo.
+        O mais importante é caminhar conosco,
+        desenvolver seu olhar artístico e evoluir junto com o VeraVisus.
+
+    </p>
+
+</section>
+
+  <!-- ==========================================
+AUTORIZAÇÃO DOS RESPONSÁVEIS
+=========================================== -->
+
+<section class="warning fade">
+
+    <h3>🛡️ Um ponto muito importante</h3>
+
+    <p>
+
+        Como você é <strong>menor de idade</strong>, caso aceite este convite,
+        é essencial que seus <strong>pais ou responsáveis</strong> estejam
+        totalmente cientes e de acordo com sua participação.
+
+    </p>
+
+    <br>
+
+    <p>
+
+        Queremos que tudo aconteça com transparência, segurança,
+        respeito e responsabilidade, para que eles saibam exatamente
+        do que se trata o VeraVisus e possam apoiar você nessa jornada.
+
+    </p>
+
+    <br>
+
+    <p>
+
+        Sua participação nunca será obrigatória.
+        Os estudos, sua família e seus compromissos pessoais sempre serão
+        prioridade.
+
+    </p>
+
+</section>
+
+<!-- ==========================================
+FUTURO
+=========================================== -->
+
+<section class="section fade">
+
+    <div class="section-title">
+
+        <div class="icon">🌅</div>
+
+        <h3>Estamos apenas começando...</h3>
+
+    </div>
+
+    <p>
+
+        Talvez hoje o VeraVisus seja apenas uma ideia que está dando seus
+        primeiros passos.
+
+    </p>
+
+    <p>
+
+        Mas toda grande iniciativa começou exatamente assim:
+        com pessoas que acreditaram em um sonho e decidiram construir algo
+        diferente.
+
+    </p>
+
+    <p>
+
+        Não sabemos exatamente onde este projeto chegará daqui a alguns
+        anos.
+
+        O que sabemos é que queremos construir essa história com pessoas
+        que compartilhem do mesmo entusiasmo, criatividade e vontade de
+        aprender.
+
+    </p>
+
+    <p>
+
+        E acreditamos que você pode fazer parte dessa história.
+
+    </p>
+
+</section>
+
+<!-- ==========================================
+MENSAGEM FINAL
+=========================================== -->
+
+<section class="final fade">
+
+    <h2>
+
+        Seja muito bem-vinda ao
+        <span class="highlight">VeraVisus.</span>
+
+    </h2>
+
+    <p>
+
+        Pense com calma.
+
+        Converse com seus pais ou responsáveis.
+
+        Se todos concordarem e você aceitar este convite,
+        ficaremos muito felizes em receber você como
+        nossa fotógrafa e construir, juntos, os primeiros capítulos
+        desta jornada.
+
+        Esperamos que este seja apenas o começo de algo incrível.
+
+    </p>
+
+    <div class="buttons">
+
+        <button class="btn primaryBtn">
+
+            📸 Aceito o convite
+
+        </button>
+
+        <button class="btn secondaryBtn">
+
+            💭 Preciso pensar
+
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <strong>EVORIAN</strong><br>
+
+    Divisão <strong>Ethos</strong><br>
+
+    Projeto <strong>VeraVisus</strong>
+
+    <br><br>
+
+    "Ver além do óbvio."
+
+</footer>
+
+</div>
+</div>
+</div>
+
+<script>
+
+/*=============================
+PARTÍCULAS
+=============================*/
+
+const particles = document.getElementById("particles");
+
+for(let i = 0; i < 70; i++){
+
+    const p = document.createElement("span");
+
+    p.style.left = Math.random()*100 + "%";
+
+    p.style.top = Math.random()*100 + "%";
+
+    p.style.animationDuration =
+        (12 + Math.random()*18) + "s";
+
+    p.style.animationDelay =
+        (-Math.random()*25) + "s";
+
+    p.style.opacity =
+        (.15 + Math.random()*.55);
+
+    p.style.transform =
+        `scale(${.4 + Math.random()*1.8})`;
+
+    particles.appendChild(p);
+
+}
+
+/*=============================
+EFEITO NOS BOTÕES
+=============================*/
+
+document
+.querySelectorAll(".btn")
+.forEach(btn=>{
+
+    btn.addEventListener("mouseenter",()=>{
+
+        btn.style.transform="translateY(-4px) scale(1.02)";
+
+    });
+
+    btn.addEventListener("mouseleave",()=>{
+
+        btn.style.transform="";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
